@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle, #ffafbd, #ffc3a0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  color: red;
+  font-size: 18px;
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh); opacity: 1; }
+  to { transform: translateY(110vh); opacity: 0; }
+}
+
+.container {
+  text-align: center;
+  padding: 20px;
+  max-width: 95%;
+}
+
+h1 {
+  color: #b30059;
+  font-size: clamp(24px, 5vw, 36px);
+}
+
+/* Animated name */
+.name {
+  display: inline-block;
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #ff3366; }
+  to { text-shadow: 0 0 20px #ff0033; }
+}
+
+.buttons {
+  margin-top: 40px;
+  position: relative;
+  height: 180px;
+}
+
+button {
+  padding: 14px 28px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+#yesBtn {
+  background: #ff3366;
+  color: white;
+}
+
+#noBtn {
+  background: #888;
+  color: white;
+  position: absolute;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Gift */
+.gift {
+  font-size: 80px;
+  animation: bounce 1s infinite;
+  cursor: pointer;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-15px); }
+}
+
+.surprise span {
+  font-size: 42px;
+  margin: 10px;
+  animation: float 3s infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-20px); }
+}
+
+.footer {
+  margin-top: 30px;
+  font-size: 22px;
+  color: #800040;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>
+    Will You Be My Valentine Forever, 
+    <span class="name">ZAIN</span>? 💕
+  </h1>
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 🙃</button>
+  </div>
+
+  <div id="giftSection" class="hidden">
+    <div class="gift">🎁</div>
+    <p>Tap the gift 🎀</p>
+  </div>
+
+  <div id="surprise" class="hidden">
+    <div class="surprise">
+      <span>🌹</span>
+      <span>🍫</span>
+      <span>😘</span>
+    </div>
+    <div class="footer">Fi Duniya wal Akhirah 🤍</div>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const giftSection = document.getElementById("giftSection");
+const surprise = document.getElementById("surprise");
+let yesScale = 1;
+
+// Place NO initially
+moveNo();
+
+// Impossible NO logic 😈
+function moveNo() {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 120);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  yesScale += 0.18;
+  yesBtn.style.transform = `scale(${yesScale})`;
+}
+
+// Trigger on hover + touch
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+// YES clicked
+yesBtn.addEventListener("click", () => {
+  document.querySelector(".buttons").classList.add("hidden");
+  giftSection.classList.remove("hidden");
+});
+
+// Gift clicked
+document.querySelector(".gift").addEventListener("click", () => {
+  giftSection.classList.add("hidden");
+  surprise.classList.remove("hidden");
+});
+
+// Hearts rain
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 250);
+</script>
+
+</body>
+</html>
